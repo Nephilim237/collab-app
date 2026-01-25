@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+	--color-green-100: #e9f7ea;
+	--color-green-300: #9ed9a4;
+	--color-green-500: #43b14b; /* base */
+	--color-green-700: #2f7d34;
+	--color-green-900: #1f4f22;
+
+	--color-yellow-100: #fffde5;
+	--color-yellow-300: #fff66b;
+	--color-yellow-500: #fff616; /* base */
+	--color-yellow-700: #c7bf00;
+	--color-yellow-900: #8f8800;
+
+	--color-dark-100: #e6e8ec;
+	--color-dark-300: #aeb4c0;
+	--color-dark-500: #354259; /* base */
+	--color-dark-700: #232c3c;
+	--color-dark-900: #141a25;
+
+	--color-white: #ffffff;
+
+	/* STATUS */
+	--color-danger-500: #ef4469;
+	--color-info-500: #3b76f6;
+	--color-warning-500: #f5b70b;
+
+  /* Mapping Semantique */
+  --color-bg: var(--color-white);
+  --color-text: var(--color-dark-500);
+  --color-text-muted: var(--color-dark-300);
+
+	/* TAILLE DE POLICE */
+	--text-xs: 0.75rem;
+	--text-sm: 0.875rem;
+	--text-base: 1rem;
+	--text-lg: 1.125rem;
+	--text-xl: 1.25rem;
+
+	/* POLICE DE TEXTE */
+	--font-sans: "Inter", system-ui, sans-serif;
+	--font-heading: "Poppins", sans-serif;
+
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-bg text-text font-sans;
+  }
+}
+
+@layer components {
+  .form-input, .form-select, .form-textarea {
+      @apply bg-white text-text ;
+      @apply border border-dark-500 rounded-lg ;
+      @apply px-4 py-3 text-base ;
+      @apply transition ;
+      @apply focus:outline-none focus:ring-2 focus:ring-green-300 focus:border-green-300;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 text-center;
+    @apply px-4 py-3 rounded-lg font-medium transition;
+  }
+
+  .btn-green {
+    @apply bg-green-600 hover:bg-green-400 text-white font-bold;
+    @apply transition duration-200;
+  }
+
+  .error-message {
+    @apply bg-red-400/50 text-red-800 p-4 rounded-lg mb-6 animate-pulse;
+  }
+
+  .success-message {
+    @apply bg-green-400/50 text-green-800 p-4 rounded-lg mb-6 animate-pulse;
+  }
+}
