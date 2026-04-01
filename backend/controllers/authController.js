@@ -28,7 +28,7 @@ const registerUser = async (req, res) => {
 
 		// Reponse en cas de success
 		res.status(201).json({
-			token: generateToken(user._id),
+			token: generateToken(user._id, user.role),
 			user: {
 				_id: user._id,
 				name: user.name,
@@ -59,7 +59,7 @@ const loginUser = async (req, res) => {
 		}
 
 		res.json({
-			token: generateToken(user._id),
+			token: generateToken(user._id, user.role),
 			user: {
 				_id: user._id,
 				name: user.name,

@@ -49,7 +49,7 @@ const logout = () => {
     localStorage.removeItem('token');
 };
 
-const getCurrentuser = () => {
+const getCurrentUser = () => {
     try {
         const user = localStorage.getItem('user');
         return user ? JSON.parse(user) : null;
@@ -59,4 +59,4 @@ const getCurrentuser = () => {
     }
 };
 
-export default {register, login, logout, getCurrentuser};
+export default {register, login, logout, getCurrentUser};
